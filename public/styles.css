@@ -1,1 +1,173 @@
 
+/* CART3R Happymod - public/styles.css */
+:root {
+  color-scheme: dark;
+  --bg: #0b0d12;
+  --surface: #131722;
+  --surface-2: #1a2030;
+  --border: #293247;
+  --text: #f4f6fb;
+  --muted: #9aa5b8;
+  --accent: #8b5cf6;
+  --accent-hover: #7544e8;
+  --danger: #ef4444;
+  --success: #22c55e;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html { min-height: 100%; background: var(--bg); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #17132a 0, var(--bg) 48%);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; }
+
+.container, .app, main {
+  width: min(1120px, calc(100% - 32px));
+  margin-inline: auto;
+}
+
+header, .header, .topbar, nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+header, .topbar {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo, .brand {
+  color: var(--text);
+  font-size: 1.35rem;
+  font-weight: 850;
+  letter-spacing: .08em;
+}
+
+h1, h2, h3 { line-height: 1.15; }
+h1 { font-size: clamp(2rem, 5vw, 3.2rem); margin: 28px 0 12px; }
+h2 { font-size: 1.5rem; }
+p, .muted, small { color: var(--muted); }
+
+button, .button, .btn {
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 16px;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+  transition: background .15s ease, transform .15s ease;
+}
+button:hover, .button:hover, .btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+button:disabled { opacity: .55; cursor: not-allowed; transform: none; }
+
+input, select, textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 11px 13px;
+  color: var(--text);
+  background: #0d111b;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px #8b5cf626;
+}
+label { display: block; margin: 12px 0 6px; color: var(--muted); }
+
+.card, .mod-card, .panel, .admin-card, .stat-card {
+  background: linear-gradient(145deg, var(--surface-2), var(--surface));
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 12px 30px #00000020;
+}
+
+.grid, .mods-grid, .mod-list, .stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.badge, .tag, .status {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 4px 9px;
+  background: #8b5cf626;
+  color: #c4b5fd;
+  font-size: .78rem;
+  font-weight: 700;
+}
+
+.success { color: var(--success); }
+.error, .danger { color: var(--danger); }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+  border-radius: 12px;
+}
+th, td {
+  padding: 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+th { color: var(--muted); font-size: .85rem; }
+
+.admin-layout, .dashboard-layout {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 22px;
+}
+.sidebar {
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+}
+.sidebar a {
+  display: block;
+  padding: 10px 12px;
+  border-radius: 9px;
+}
+.sidebar a:hover, .active { background: #8b5cf626; }
+
+form { max-width: 560px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+footer {
+  margin-top: 48px;
+  padding: 24px 0;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  text-align: center;
+}
+
+@media (max-width: 700px) {
+  .container, .app, main { width: min(100% - 22px, 1120px); }
+  .admin-layout, .dashboard-layout { grid-template-columns: 1fr; }
+  header, .topbar { align-items: flex-start; flex-direction: column; }
+  .form-row { grid-template-columns: 1fr; }
+  table { display: block; overflow-x: auto; white-space: nowrap; }
+}
