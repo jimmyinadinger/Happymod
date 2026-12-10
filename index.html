@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090b10"><title>CART3R | Mod Centre</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="/">CART3R<span>.</span></a><nav><a href="#mods">Mod Centre</a><a href="#admin">Admin</a></nav></header>
+  <main>
+    <section class="hero"><p class="eyebrow">COMMUNITY MOD PLATFORM</p><h1>Find your next<br><span>game upgrade.</span></h1><p class="sub">A clean home for community-made game mods.</p><a class="primary" href="#mods">Explore mods</a></section>
+    <section id="mods" class="section"><div class="section-head"><div><p class="eyebrow">DISCOVER</p><h2>Latest mods</h2></div><button class="ghost" onclick="loadMods()">Refresh</button></div><div id="mod-list" class="cards"><p class="muted">Loading mods…</p></div></section>
+    <section id="admin" class="section admin-section"><p class="eyebrow">CONTROL ROOM</p><h2>Admin dashboard</h2>
+      <div id="login-panel" class="panel"><h3>Admin sign in</h3><form id="login-form"><input name="email" type="email" placeholder="Admin email" required><input name="password" type="password" placeholder="Password" required><button class="primary" type="submit">Sign in</button></form><p id="login-message" class="muted"></p></div>
+      <div id="dashboard" hidden>
+        <div class="tabs"><button class="tab active" data-tab="mods-admin">Mods</button><button class="tab" data-tab="users-admin">Users</button><button class="ghost" id="logout">Sign out</button></div>
+        <div id="mods-admin" class="panel"><h3>Upload a mod</h3><form id="upload-form" class="upload-form"><input name="title" placeholder="Mod title" required><input name="game" placeholder="Game" required><input name="version" placeholder="Version" value="1.0"><textarea name="description" placeholder="Description"></textarea><label class="file-label">Mod file <input name="file" type="file" accept=".zip,.7z,.rar,.apk,.ipa,.json" required></label><button class="primary" type="submit">Upload as draft</button></form><h3>Manage mods</h3><div id="admin-mods"></div></div>
+        <div id="users-admin" class="panel" hidden><h3>Create user</h3><form id="user-form"><input name="email" type="email" placeholder="Email" required><input name="password" type="password" minlength="10" placeholder="Temporary password (10+ chars)" required><select name="role"><option value="user">User</option><option value="admin">Admin</option></select><button class="primary">Create user</button></form><h3>Manage users</h3><div id="admin-users"></div></div>
+      </div>
+    </section>
+  </main>
+  <footer>CART3R <span>•</span> Community mod centre</footer>
+  <script src="/app.js"></script>
+</body></html>
